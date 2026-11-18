@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased (branch perf/40-player-pass)
+
+On top of 2.0.8. Bridge protocol unchanged (9); every change works against a 2.0.8 mod or plugin on the
+other side. Static-checked and plugin-tested only: not yet compiled in the engine, timed, or run in game.
+
+### Bug fixes
+
+- **Every talker nearby gets their walls rechecked in turn.** With several people talking at once, the
+  few who happened to come first in the player list could take every wall check, and someone further down
+  could go over a second with the muffle from where they used to stand. Whoever is passed over now goes
+  first next time.
+
+### Performance with many players
+
+- **Towns with players in many buildings.** Lima Charlie remembered the doors and windows of 16 buildings
+  at a time. With people inside more buildings than that nearby, it forgot each one just before needing it
+  again and read every door and window again many times a second. It now keeps 64.
+- **Plugin:** the state it reports back to the game is no longer put together 200 times a second only to
+  be written at most 50.
+- **Plugin:** the once-a-second radio level line in the TeamSpeak log now only appears with the server's
+  `diagnostics` set to `COMPREHENSIVE`, as the game's own per-second lines do.
+
 ## 2.0.8 — mod 2.0.8, plugin 2.0.8 (testing, unreleased)
 
 Since 2.0.6. There was no 2.0.7. Bridge protocol unchanged (9). A 2.0.8 plugin works with the

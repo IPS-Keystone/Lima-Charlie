@@ -10,6 +10,10 @@ session; update after each meaningful step and before ending one. Never rewrite 
 - Verified in multiplayer earlier: attenuation, muffling, range switching (2-player test, 2026-09-14).
 
 ## To do
+- `perf/40-player-pass` (2026-11-18): run `tools/run_bench.ps1` (needs ~4 GB free RAM) for the engine
+  compile + timings, paste results into docs/investigations/2026-11-18-40-player-pass.md; then Duke's call on
+  version and merge. `plugin/build/LimaCharlie_2.0.8.ts3_plugin` was rebuilt from this branch and no longer
+  matches the 2.0.8 handed out: bump `lc_version.h` before giving anyone a build from it.
 - Branch `hearing-hook` (2.0.5, testing): `LC_Hearing` hook for ear-pro mods (OTAC Ear Pro compat first).
   Built + offline tests pass; Workbench Game module compiles. Not yet run in game: needs a compat (or a
   test caller) and a 2-client TeamSpeak listening test. Release number (2.0.5 vs 2.1.0) is Duke's call.
@@ -325,3 +329,22 @@ session; update after each meaningful step and before ending one. Never rewrite 
   budget), the panel's dropped "Playing" line and meta data entry, and the diagnostic line changes. Entry
   rewritten (New / Bug fixes / Performance / Changes / Known issues), numbers checked against the constants
   in LC_GameStateWriter.c and LC_Rooms.c; release notes 2.0.8 brought in line.
+
+## 2026-11-18 (perf/40-player-pass, from main b8ea345)
+- Duke: full bugfix + performance pass of the whole mod for 40+ players; pass 1 blind (no worklog or
+  investigations), pass 2 after reading them. Write-up: docs/investigations/2026-11-18-40-player-pass.md.
+  3.0 line not reviewed (stale, predates 2.0.8).
+- Pass 1: trace/room-search starvation among talkers bunched in the player list (rotation by one is not
+  enough; up to ~1.7 s without a trace) -> resume cursor by player id (`LC_GameStateWriter`, `LC_Rooms.TakeSearchDenied`).
+  Plugin: plugin_state body built 200/s, written <=50/s -> early return under 20 ms. Suspected JSON control
+  character bug **disproven** (cJSON accepts raw ones; test added, escape change reverted).
+- Pass 2: `LC_Rooms` cost tables (16) thrashed under LRU with >16 occupied buildings near an outdoor listener
+  (every portal re-read every write) -> `MAX_COSTS`/`MAX_PATHS` 64; a plausible share of the 10 Nov
+  "worse over a session in built-up areas" report, not all of it. Plugin `log_radio_levels` gated on new
+  additive `self.diagnostics` (2 = comprehensive).
+- Evidence: `reforger_check_enforce` 37 files clean; `plugin\build.bat` /W4 clean, "All checks passed"
+  (new checks: diagnostics present/absent, raw and escaped control characters). **Not compiled in the
+  engine**: the dedicated-server bench (`tools/run_bench.ps1` + local addon `addons\LC Bench`, never
+  published) was blocked by RAM (1.3-1.5 GB free while Duke was in another game). Nothing timed, nothing run
+  in game or TeamSpeak.
+- Docs: CHANGELOG "Unreleased", developer-reference (`self.diagnostics`), troubleshooting (level line).

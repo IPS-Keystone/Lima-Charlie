@@ -62,7 +62,8 @@ two.
 
 ## A transmission sounds too quiet
 
-While anyone is coming in on a radio, the TeamSpeak log gets a line a second for them:
+While anyone is coming in on a radio, and the server's `diagnostics` is `COMPREHENSIVE` (from the build after
+2.0.8; earlier plugins log it whatever the setting), the TeamSpeak log gets a line a second for them:
 
 ```
 Radio rx player 3: in -24.1 dB, direct gain 0.03/0.02 out -55.0 dB, radio gain 0.80/0.00 quality 1.00 out -21.7 dB

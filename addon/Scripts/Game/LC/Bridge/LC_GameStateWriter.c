@@ -172,6 +172,14 @@ class LC_GameStateWriter
 	protected int m_iTraceStartTick;
 	//! Players are visited from a different one each write, so a budget spent early cannot starve the rest
 	protected int m_iPlayerRotation;
+	//! The first player a write had to turn away for want of a trace or a room search: the next write starts
+	//! with them. Stepping the start by one a write was not enough on its own: with talkers bunched together
+	//! in the list, the first three after the gap took every trace for as long as the start sat in the gap,
+	//! and a talker further along could wait over a second for one. Kept by player id, because the engine's
+	//! player list is not order-stable between calls.
+	protected int m_iResumePlayerId = -1;
+	//! Set by TraceMuffle when it turns a due player away
+	protected bool m_bBudgetDenied;
 	//! Where the listener's body is, for the move test, and whether the engine places the listener outdoors
 	protected vector m_vListenerAnchor;
 	protected bool m_bListenerOutdoors;
@@ -407,6 +415,15 @@ class LC_GameStateWriter
 		json += ",\"cleanFraction\":" + client.GetCleanFraction().ToString(-1, 2);
 		json += ",\"beepFraction\":" + client.GetBeepFraction().ToString(-1, 2);
 		json += ",\"unlimitedRx\":" + LC_Json.Bool(unlimitedRange);
+		// The server's diagnostic level (LC_EDiagnostics), so the plugin's own once-a-second lines follow it
+		// too. Additive: an older plugin ignores it, an older game leaves it out and the plugin reads OFF.
+		int diagnostics = LC_EDiagnostics.OFF;
+		if (client.IsComprehensiveDiagnostics())
+			diagnostics = LC_EDiagnostics.COMPREHENSIVE;
+		else if (client.IsRegularDiagnostics())
+			diagnostics = LC_EDiagnostics.REGULAR;
+
+		json += ",\"diagnostics\":" + diagnostics.ToString();
 		json += ",\"radios\":" + radios;
 		// One beep volume for every channel, scaling each channel's own volume where the plugin plays beeps
 		json += ",\"beepVolume\":" + client.GetRadioSettings().GetBeepVolume().ToString(-1, 2);
@@ -433,9 +450,21 @@ class LC_GameStateWriter
 		m_iRoomsResolved = 0;
 		m_iRoomsTraced = 0;
 		int playerCount = m_aPlayerIds.Count();
-		m_iPlayerRotation++;
+		// Whoever was turned away last write goes first; otherwise the start moves on by one
+		int resumeIndex = -1;
+		if (m_iResumePlayerId >= 0)
+			resumeIndex = m_aPlayerIds.Find(m_iResumePlayerId);
+
+		if (resumeIndex >= 0)
+			m_iPlayerRotation = resumeIndex;
+		else
+			m_iPlayerRotation++;
+
 		if (m_iPlayerRotation >= playerCount)
 			m_iPlayerRotation = 0;
+
+		m_iResumePlayerId = -1;
+		m_Rooms.TakeSearchDenied();
 
 		// Everyone is due after the listener jumps, since the waits below assume a listener moving like a person
 		float jumpSq = LISTENER_JUMP_M * LISTENER_JUMP_M;
@@ -516,7 +545,12 @@ class LC_GameStateWriter
 			if (talking)
 				m_bNearbyTalking = true;
 
+			m_bBudgetDenied = false;
 			float muffle = GetMuffle(sample, entity, position, occlusionListener, occlusionOrigin, distanceSq, talking, now);
+			bool searchDenied = m_Rooms.TakeSearchDenied();
+			if (m_iResumePlayerId < 0 && (m_bBudgetDenied || searchDenied))
+				m_iResumePlayerId = playerId;
+
 			CountNearby(sample);
 			// Built only for the write that prints it: the line is once a second, writes are up to 20
 			if (m_bRoomLineDue)
@@ -703,9 +737,6 @@ class LC_GameStateWriter
 	//! gone stale, or straight away when they start. A silent one is only refreshed while nobody is talking.
 	protected float TraceMuffle(notnull LC_MuffleSample sample, notnull IEntity speaker, vector speakerPosition, IEntity listener, vector listenerPosition, bool talking, int now)
 	{
-		if (m_iTraceBudget <= 0)
-			return sample.m_fMuffle;
-
 		int interval = OCCLUSION_TALKING_MS;
 		int stillInterval = OCCLUSION_STILL_MS;
 		if (!talking)
@@ -733,12 +764,25 @@ class LC_GameStateWriter
 				return sample.m_fMuffle;
 		}
 
+		// Due, but this write has spent its traces or their time: the next write starts with this player, so a
+		// crowd of talkers is served in turn rather than the first few in the list taking every trace
+		if (m_iTraceBudget <= 0)
+		{
+			m_bBudgetDenied = true;
+			return sample.m_fMuffle;
+		}
+
 		// A write whose traces have already taken their time leaves the rest for the next frame
 		int tick = System.GetTickCount();
 		if (m_iTraceBudget == OCCLUSION_BUDGET)
+		{
 			m_iTraceStartTick = tick;
+		}
 		else if (tick - m_iTraceStartTick >= OCCLUSION_TIME_MS)
+		{
+			m_bBudgetDenied = true;
 			return sample.m_fMuffle;
+		}
 
 		m_iTraceBudget--;
 		m_iDiagTraces++;

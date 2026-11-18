@@ -3,6 +3,8 @@
 class LC_Json
 {
 	//------------------------------------------------------------------------------------------------
+	//! Quotes and backslashes only. Raw control characters (a tab or line break in a name or password) are not
+	//! strictly JSON, but the plugin's cJSON reads them as they are (plugin test_game_state), so they are left.
 	static string Escape(string value)
 	{
 		string escaped = value;

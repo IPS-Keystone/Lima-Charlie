@@ -25,6 +25,8 @@ cleanFraction is the server's clean range setting: the share of a radio's range 
 before the signal starts to garble. It never changes a radio's range, only where garbling begins.
 beepFraction is how far out the start and end beeps of someone else's transmission are still heard, as a
 share of range; past it the voice arrives with no beeps.
+diagnostics (optional, added after 2.0.8) is the server's diagnostic level, 0 off, 1 regular, 2 comprehensive;
+the plugin's once-a-second radio level lines only run at 2. Absent reads as 0.
 unlimitedRx is set while a Game Master has the editor open and the server allows it: every radio they are
 tuned to receives at unlimited range, so distance and terrain stop mattering for what they hear. Their own
 transmissions are made unlimited by the game announcing a limitless range on radios[] instead, which needs
@@ -138,6 +140,8 @@ typedef struct {
     float cleanFraction;
     float beepFraction;
     int   unlimitedRx;
+    /* The server's diagnostic level: 0 off, 1 regular, 2 comprehensive (LC_EDiagnostics). 0 when absent. */
+    int   diagnostics;
     /* Volume in cubic metres of the room the listener is standing in, 0 outdoors: sizes the room reverb */
     float roomVolume;
     /* 0 .. 1, the player's beep volume for every channel, on top of each radio's own volume */

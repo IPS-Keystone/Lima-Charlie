@@ -547,6 +547,7 @@ class LC_Rooms
 	//! Building searches in one write, so a crowd is spread over several frames. The listener goes first.
 	protected static const int SEARCH_BUDGET = 3;
 	protected int m_iSearchBudget = SEARCH_BUDGET;
+	protected bool m_bSearchDenied;
 	//! Mapping work per game state write while the local player stands in an unmapped building. A probe costs
 	//! about 0.09 us for every portal the building has (28 us in the 310 portal apartment block, 3 us in a
 	//! village house), so the cells probed are sized to the building: about 1 ms a write whatever it is,
@@ -565,9 +566,14 @@ class LC_Rooms
 	//! Paths kept at once: one per building and source area in use. An outdoor listener needs one for every
 	//! building a nearby speaker is in, and a town spread over more buildings than this re-searches every one
 	//! of them every write, so it is set well above any plausible count. Each is a float per area.
-	protected static const int MAX_PATHS = 32;
-	//! Portal cost tables kept at once: one per building in use
-	protected static const int MAX_COSTS = 16;
+	protected static const int MAX_PATHS = 64;
+	//! Portal cost tables kept at once: one per building in use. This was 16, half the paths: with more than
+	//! 16 occupied buildings within 60 m (a full server in a town), least-recently-used eviction in round robin
+	//! order threw out each table just before it was needed again, so every such building had all its portals
+	//! read again (four engine calls a portal, 1,240 for the apartment block) and its paths searched again on
+	//! every write instead of every PORTAL_RECHECK_MS. It got worse as a session went on and more building types
+	//! finished mapping. Each table is a float per usable portal.
+	protected static const int MAX_COSTS = 64;
 
 	protected ref map<string, ref LC_RoomLayout> m_mLayouts = new map<string, ref LC_RoomLayout>();
 	protected ref array<ref LC_RoomPaths> m_aPaths = {};
@@ -627,9 +633,13 @@ class LC_Rooms
 		}
 
 		// The search is the costly part: a world query, with a script call for every static entity it meets.
-		// Out of budget, the location stays as it was and stays due, so the next write picks it up.
+		// Out of budget, the location stays as it was and stays due, so the next write picks it up - starting
+		// with this one, once the writer has seen TakeSearchDenied.
 		if (m_iSearchBudget <= 0)
+		{
+			m_bSearchDenied = true;
 			return;
+		}
 
 		m_iSearchBudget--;
 		location.m_iCheckedTick = now;
@@ -642,6 +652,16 @@ class LC_Rooms
 	void BeginWrite()
 	{
 		m_iSearchBudget = SEARCH_BUDGET;
+		m_bSearchDenied = false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether a Locate since the last call was due a search and turned away for want of budget; clears it
+	bool TakeSearchDenied()
+	{
+		bool denied = m_bSearchDenied;
+		m_bSearchDenied = false;
+		return denied;
 	}
 
 	//------------------------------------------------------------------------------------------------

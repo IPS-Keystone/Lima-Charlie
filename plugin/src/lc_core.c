@@ -68,7 +68,7 @@
 #define LC_RADIO_VOICE_GAIN 1.72f
 /* While someone is being received on a radio, their levels go to the TeamSpeak log once a second: what
    arrived from TeamSpeak, what the direct and radio paths produced, and the radio's signal quality. Only
-   during reception, so it is quiet the rest of the time. */
+   during reception and only with the server's comprehensive diagnostics on. */
 #define LC_LEVEL_LOG_MS 1000
 #define LC_RADIO_RX_CAP 4096
 
@@ -618,6 +618,11 @@ static void update_receptions(const lc_reception* current, int count, int playSo
    so this is what tells a transmission that is quiet on arrival from one the mix made quiet. */
 static void log_radio_levels(const lc_transmission* transmissions, int transmissionCount, const lc_voice_target* targets, int count, unsigned long long nowMs)
 {
+    /* A line per received talker every second, for as long as anyone is on the net: on a full server that is
+       the whole mission. Only when the server has asked for comprehensive diagnostics, which is what it is. */
+    if (g_game.diagnostics < 2)
+        return;
+
     static unsigned long long nextLogMs;
     if (nowMs < nextLogMs)
         return;
@@ -871,6 +876,12 @@ static void publish_voice(int connected, int inGame, unsigned long long nowMs)
 static void write_plugin_state(int connected, int inGame, int haveChannel, int micMuted, anyID me, uint64 channel, unsigned long long nowMs)
 {
     if (g_gameDir < 0)
+        return;
+
+    /* Nothing is written sooner than this after the last write, changed or not, so there is no point building
+       the body first: the worker loops every 5 ms and this used to format the whole state, take the talker
+       and peer locks and list every peer 200 times a second to write it at most 50. */
+    if (nowMs - g_lastStateWriteMs < LC_STATE_MIN_INTERVAL_MS)
         return;
 
     /* Reforger player ids of peers from this session who are talking right now. */

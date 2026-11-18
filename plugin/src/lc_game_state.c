@@ -159,6 +159,7 @@ int lc_game_state_parse(const char* json, lc_game_state* out)
         out->cleanFraction = get_float(self, "cleanFraction", LC_RADIO_CLEAN_FRACTION);
         out->beepFraction  = get_float(self, "beepFraction", LC_RADIO_BEEP_FRACTION);
         out->unlimitedRx   = get_bool(self, "unlimitedRx");
+        out->diagnostics   = get_int(self, "diagnostics", 0);
         out->roomVolume    = get_float(self, "roomVolume", 0.0f);
         out->beepVolume    = get_float(self, "beepVolume", 1.0f);
         if (out->beepVolume < 0.0f)

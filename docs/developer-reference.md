@@ -85,7 +85,7 @@ Protocol 9.
   "self": { "alive": true, "pos": [x,y,z], "dir": [x,y,z], "tx": 2,
             "txFrequency": 45000, "txRadio": "123:1", "voiceRange": 20,
             "cleanFraction": 0.35, "beepFraction": 0.9, "unlimitedRx": false,
-            "roomVolume": 96, "beepVolume": 1,
+            "diagnostics": 1, "roomVolume": 96, "beepVolume": 1,
             "hearing": { "direct": { "gainDb": 4, "highPassHz": 200, "lowPassHz": 6000, "drive": 0.04 },
                          "radio":  { "gainDb": 0, "highPassHz": 0, "lowPassHz": 0, "drive": 0 } },
             "radios": [ { "id": "123:1", "freq": 45000, "range": 1500, "key": "US",
@@ -98,6 +98,8 @@ Protocol 9.
 ```
 
 - `self.pos`/`dir` are the **listener** (camera). `players[].pos` is the speaker's head.
+- `self.diagnostics` (optional, after 2.0.8) is the server's diagnostic level: 0 off, 1 regular, 2 comprehensive.
+  The plugin's once-a-second radio level lines only run at 2. Missing reads as 0.
 - `self.alive` means "can hear anything", not literally alive — it is true for an unconscious player and
   for a bodiless Game Master. `players[].alive` is the other question, "can be heard", which an unconscious
   player cannot be. `LC_Life` owns both.

@@ -266,8 +266,8 @@ static void test_game_state(void)
 {
     static const char json[] =
         "{\"v\":9,\"seq\":12,\"inGame\":true,"
-        "\"session\":{\"token\":\"abc\",\"playerId\":3,\"playerName\":\"A \\\"quoted\\\" name\",\"tsServer\":\"\",\"tsChannel\":\"Squad 1\",\"tsChannelPassword\":\"pw\"},"
-        "\"self\":{\"alive\":true,\"pos\":[1.5,2,3],\"dir\":[0,0,1],\"tx\":2,\"txFrequency\":45000,\"txRadio\":\"77:1\",\"voiceRange\":5,\"cleanFraction\":0.6,\"beepFraction\":0.8,\"unlimitedRx\":true,\"roomVolume\":96,"
+        "\"session\":{\"token\":\"abc\",\"playerId\":3,\"playerName\":\"A \\\"quoted\\\" name\",\"tsServer\":\"\",\"tsChannel\":\"Squad 1\",\"tsChannelPassword\":\"p\\tw\\n\"},"
+        "\"self\":{\"alive\":true,\"pos\":[1.5,2,3],\"dir\":[0,0,1],\"tx\":2,\"txFrequency\":45000,\"txRadio\":\"77:1\",\"voiceRange\":5,\"cleanFraction\":0.6,\"beepFraction\":0.8,\"unlimitedRx\":true,\"diagnostics\":2,\"roomVolume\":96,"
         "\"radios\":[{\"id\":\"77:1\",\"freq\":45000,\"range\":1500,\"key\":\"US\",\"rx\":true,\"ear\":1,\"volume\":0.4,\"beep\":\"tfar_sw\",\"halfDuplex\":1},"
         "{\"id\":\"78:1\",\"freq\":60000,\"range\":16000,\"key\":\"US\",\"rx\":false,\"ear\":9,\"volume\":7,\"beep\":\"acre\"}],\"beepVolume\":0.7,"
         "\"hearing\":{\"direct\":{\"gainDb\":4,\"highPassHz\":200,\"lowPassHz\":30000,\"drive\":0.04},\"radio\":{\"gainDb\":-99,\"highPassHz\":1e999,\"drive\":-1}},"
@@ -280,6 +280,9 @@ static void test_game_state(void)
     CHECK(strcmp(state.token, "abc") == 0 && state.playerId == 3);
     CHECK(strcmp(state.playerName, "A \"quoted\" name") == 0);
     CHECK(strcmp(state.tsChannel, "Squad 1") == 0);
+    /* Escaped control characters come back as themselves */
+    CHECK(strcmp(state.tsChannelPassword, "p\tw\n") == 0);
+    CHECK(state.diagnostics == 2);
     CHECK(state.tx == LC_TX_CHANNEL && fabs(state.voiceRange - 5.0f) < 0.01f);
     CHECK(fabs(state.cleanFraction - 0.6f) < 0.01f);
     CHECK(fabs(state.beepFraction - 0.8f) < 0.01f);
@@ -331,6 +334,12 @@ static void test_game_state(void)
     CHECK(fabs(state.beepFraction - LC_RADIO_BEEP_FRACTION) < 0.01f);
     CHECK(!state.unlimitedRx);
     CHECK(state.beepVolume == 1.0f);
+    /* A game from before the diagnostic level was sent: off, so the per-second level lines stay quiet. */
+    CHECK(state.diagnostics == 0);
+    /* The game escapes only quotes and backslashes (LC_Json.Escape). A raw tab or line break in a name or
+       password is not strict JSON, but cJSON reads it as it is, so it cannot cost a client its state. */
+    CHECK(lc_game_state_parse("{\"v\":9,\"seq\":14,\"inGame\":true,\"session\":{\"playerName\":\"a\tb\nc\"}}", &state));
+    CHECK(strcmp(state.playerName, "a\tb\nc") == 0);
     /* Outdoors, and older states that never carried it, read as no room at all. */
     CHECK(state.roomVolume == 0.0f);
     /* No other mod reporting a headset: hearing is unchanged on both paths. */
