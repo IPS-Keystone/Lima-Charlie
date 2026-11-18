@@ -1,0 +1,22 @@
+11:49:02.085 SCRIPT       : [LCB] rooms start
+11:49:02.298 SCRIPT       : [LCB] rooms: buildings found 141, with a room model 128
+11:49:02.310 SCRIPT       : [LCB] rooms map PierShed_01.et: 15 portals, 13 usable, loaded 0, 4180 cells in 11 ms (2.63158 us a cell)
+11:49:02.328 SCRIPT       : [LCB] rooms map House_Wooden_E_1I02.et: 18 portals, 18 usable, loaded 0, 6120 cells in 17 ms (2.77778 us a cell)
+11:49:02.330 SCRIPT       : [LCB] rooms map Shed_02_big_V2.et: 3 portals, 2 usable, loaded 0, 350 cells in 1 ms (2.85714 us a cell)
+11:49:02.338 SCRIPT       : [LCB] rooms map House_Wooden_E_1I01_panels.et: 9 portals, 9 usable, loaded 0, 2520 cells in 7 ms (2.77778 us a cell)
+11:49:02.389 SCRIPT       : [LCB] rooms map FarmHouse_E_1L01.et: 24 portals, 21 usable, loaded 0, 14036 cells in 51 ms (3.63351 us a cell)
+11:49:02.390 SCRIPT       : [LCB] rooms map Shed_02_small.et: 2 portals, 2 usable, loaded 0, 140 cells in 1 ms (7.14286 us a cell)
+11:49:02.396 SCRIPT       : [LCB] rooms map House_Village_E_1I01_ruined.et: 3 portals, 3 usable, loaded 0, 4284 cells in 5 ms (1.16713 us a cell)
+11:49:02.397 SCRIPT       : [LCB] rooms map Shed_02_square.et: 2 portals, 2 usable, loaded 0, 210 cells in 1 ms (4.7619 us a cell)
+11:49:02.476 SCRIPT       : [LCB] rooms map ControlTowerMilitary_E_01_camo_v1.et: 32 portals, 28 usable, loaded 0, 18216 cells in 79 ms (4.33685 us a cell)
+11:49:02.534 SCRIPT       : [LCB] rooms map Barracks_01_military_camo_v1.et: 28 portals, 25 usable, loaded 0, 14432 cells in 57 ms (3.94956 us a cell)
+11:49:02.537 SCRIPT       : [LCB] rooms map WeightStation_01.et: 9 portals, 7 usable, loaded 0, 1350 cells in 3 ms (2.22222 us a cell)
+11:49:02.540 SCRIPT       : [LCB] rooms map Bunker_01_1fp.et: 4 portals, 4 usable, loaded 0, 648 cells in 2 ms (3.08642 us a cell)
+11:49:02.542 SCRIPT       : [LCB] rooms map PortableCabin_E_01_yellow.et: 2 portals, 2 usable, loaded 0, 486 cells in 2 ms (4.11523 us a cell)
+11:49:02.544 SCRIPT       : [LCB] rooms map PortableCabin_E_01_beige.et: 2 portals, 1 usable, loaded 0, 486 cells in 1 ms (2.05761 us a cell)
+11:49:02.545 SCRIPT       : [LCB] rooms: 14 types mapped or loaded in 246 ms, 21 occupied buildings usable
+11:49:02.562 SCRIPT       : [LCB] rooms miss: average portal re-read 4.7619 us + path search 9.52381 us; largest (28 usable portals) 0 + 20 us
+11:49:02.588 SCRIPT       : [LCB] rooms outdoor listener, 8 occupied buildings: 30 us a write with 64 caches, 35 us with the old 16/32
+11:49:02.641 SCRIPT       : [LCB] rooms outdoor listener, 16 occupied buildings: 62.5 us a write with 64 caches, 67.5 us with the old 16/32
+11:49:02.758 SCRIPT       : [LCB] rooms outdoor listener, 21 occupied buildings: 105 us a write with 64 caches, 182.5 us with the old 16/32
+11:49:02.758 SCRIPT       : [LCB] rooms done

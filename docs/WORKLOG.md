@@ -355,3 +355,12 @@ session; update after each meaningful step and before ending one. Never rewrite 
   grow with players. Headless server has no room models (0 of 123 houses), so #4 is untimed: needs WB play mode.
   Wiki: File IO costs (lifecycle-timing-io), server trace/search costs + no room models on a dedicated server
   (world-editor-traces).
+- Duke: frame/lag problems are exclusively inside Reforger; TeamSpeak does not lag (plugin changes are tidy-ups).
+- Room-model bench in Workbench play mode (GM_Arland, ClaudeDevTools -> LC Bench -> Lima Charlie; launched from
+  the game folder with `-addonsDir`: the first launch from the Workbench folder could not find vanilla). Compile
+  `Module: Game; loaded 5761x files`, no SCRIPT (E). Outdoor listener, speakers in N buildings: 8 -> 30 vs 35 µs a
+  write, 16 -> 62.5 vs 67.5, 21 -> 105 vs 182.5 (new 64 caches vs old 16/32). Thrash confirmed past 16; small on
+  Arland's buildings (<=28 portals), extrapolated large for the 310-portal apartment (not measured). Raw in
+  docs/investigations/bench/2026-11-18-rooms-bench-raw.txt.
+- Our Workbench (PID 6240) left in play mode: the MCP reported edit mode and refused `wb_stop`, and Duke may have
+  answered its Script Authorization dialog, so it was not closed by me.
