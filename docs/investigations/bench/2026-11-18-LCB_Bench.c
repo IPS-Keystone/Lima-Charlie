@@ -16,13 +16,27 @@ modded class ArmaReforgerScripted
 class LCB_BuildingQuery
 {
 	array<IEntity> m_aBuildings;
+	int m_iWithRooms;
 
 	bool OnBuilding(IEntity entity)
 	{
 		if (m_aBuildings.Count() >= 200)
 			return false;
 
-		if (entity.FindComponent(WorldSubsceneComponent) && !m_aBuildings.Contains(entity))
+		if (m_aBuildings.Contains(entity))
+			return true;
+
+		if (entity.FindComponent(WorldSubsceneComponent))
+		{
+			m_iWithRooms++;
+			m_aBuildings.Insert(entity);
+			return true;
+		}
+
+		// A headless server has no room models (none found on GM_Arland, 18 Nov), so houses are also taken by
+		// prefab path for the through-walls traces
+		string prefab = SCR_ResourceNameUtils.GetPrefabName(entity);
+		if (prefab.Contains("Structures/Houses/") && !entity.GetParent())
 			m_aBuildings.Insert(entity);
 
 		return true;
@@ -33,7 +47,7 @@ class LCB_Bench
 {
 	protected static const int TRACE_PAIRS = 400;
 	protected static const int JSON_REPEATS = 500;
-	protected static const int FILE_REPEATS = 500;
+	protected static const int FILE_REPEATS = 2000;
 	protected static const int PLAYERS = 39;
 
 	protected static ref array<IEntity> s_aBuildings = {};
@@ -154,7 +168,7 @@ class LCB_Bench
 			world.QueryEntitiesBySphere(RandomLand(world, mins, maxs), 400, query.OnBuilding, null, EQueryEntitiesFlags.STATIC);
 		}
 
-		PrintFormat("[LCB] buildings with a room model found: %1", s_aBuildings.Count());
+		PrintFormat("[LCB] buildings found: %1, of which with a room model: %2", s_aBuildings.Count(), query.m_iWithRooms);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -360,5 +374,63 @@ class LCB_Bench
 		ms = System.GetTickCount() - start;
 		per = ms * 1000.0 / FILE_REPEATS;
 		PrintFormat("[LCB] plugin_state read: %1 bytes, %2 us per exists, load and three reads", state.Length(), per);
+
+		// The cheaper read: the one line as text, compared with the last; parsed only when it differs
+		string last;
+		int parses;
+		start = System.GetTickCount();
+		for (int i = 0; i < FILE_REPEATS; i++)
+		{
+			FileHandle lineFile = FileIO.OpenFile(statePath, FileMode.READ);
+			if (!lineFile)
+				continue;
+
+			string line;
+			lineFile.ReadLine(line);
+			lineFile.Close();
+			if (line == last)
+				continue;
+
+			last = line;
+			parses++;
+		}
+
+		ms = System.GetTickCount() - start;
+		per = ms * 1000.0 / FILE_REPEATS;
+		PrintFormat("[LCB] plugin_state line read and compare (unchanged file): %1 us per read, %2 parses", per, parses);
+
+		start = System.GetTickCount();
+		for (int i = 0; i < FILE_REPEATS; i++)
+		{
+			JsonLoadContext fromText = new JsonLoadContext();
+			fromText.LoadFromString(state);
+			int textSeq;
+			fromText.ReadValue("seq", textSeq);
+			string textTalking;
+			fromText.ReadValue("talking", textTalking);
+			string textRanges;
+			fromText.ReadValue("ranges", textRanges);
+		}
+
+		ms = System.GetTickCount() - start;
+		per = ms * 1000.0 / FILE_REPEATS;
+		PrintFormat("[LCB] plugin_state LoadFromString and three reads: %1 us", per);
+
+		// Write cost against size: a lone player's state against a crowd's
+		string small = json.Substring(0, 500);
+		start = System.GetTickCount();
+		for (int i = 0; i < FILE_REPEATS; i++)
+		{
+			FileHandle smallFile = FileIO.OpenFile(path, FileMode.WRITE);
+			if (!smallFile)
+				continue;
+
+			smallFile.WriteLine(small);
+			smallFile.Close();
+		}
+
+		ms = System.GetTickCount() - start;
+		per = ms * 1000.0 / FILE_REPEATS;
+		PrintFormat("[LCB] file write 500 bytes: %1 us per open, write and close", per);
 	}
 }

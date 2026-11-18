@@ -3,7 +3,8 @@
 ## Unreleased (branch perf/40-player-pass)
 
 On top of 2.0.8. Bridge protocol unchanged (9); every change works against a 2.0.8 mod or plugin on the
-other side. Static-checked and plugin-tested only: not yet compiled in the engine, timed, or run in game.
+other side. Compiles in the engine (dedicated server, 18 November) and the plugin passes its offline tests.
+Not yet run in game or in TeamSpeak.
 
 ### Bug fixes
 

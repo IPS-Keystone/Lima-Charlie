@@ -10,10 +10,10 @@ session; update after each meaningful step and before ending one. Never rewrite 
 - Verified in multiplayer earlier: attenuation, muffling, range switching (2-player test, 2026-09-14).
 
 ## To do
-- `perf/40-player-pass` (2026-11-18): run `tools/run_bench.ps1` (needs ~4 GB free RAM) for the engine
-  compile + timings, paste results into docs/investigations/2026-11-18-40-player-pass.md; then Duke's call on
-  version and merge. `plugin/build/LimaCharlie_2.0.8.ts3_plugin` was rebuilt from this branch and no longer
-  matches the 2.0.8 handed out: bump `lc_version.h` before giving anyone a build from it.
+- `perf/40-player-pass` (2026-11-18): compiles in the engine and benched (see its write-up); not run in game.
+  Duke's call on version and merge; a recorded crowd session in a town is the oracle for the room-cache fix.
+  `plugin/build/LimaCharlie_2.0.8.ts3_plugin` was rebuilt from this branch and no longer matches the 2.0.8
+  handed out: bump `lc_version.h` before giving anyone a build from it.
 - Branch `hearing-hook` (2.0.5, testing): `LC_Hearing` hook for ear-pro mods (OTAC Ear Pro compat first).
   Built + offline tests pass; Workbench Game module compiles. Not yet run in game: needs a compat (or a
   test caller) and a 2-client TeamSpeak listening test. Release number (2.0.5 vs 2.1.0) is Duke's call.
@@ -348,3 +348,10 @@ session; update after each meaningful step and before ending one. Never rewrite 
   published) was blocked by RAM (1.3-1.5 GB free while Duke was in another game). Nothing timed, nothing run
   in game or TeamSpeak.
 - Docs: CHANGELOG "Unreleased", developer-reference (`self.diagnostics`), troubleshooting (level line).
+- Bench run (Duke's game closed, 4.6 GB free): dedicated Diag server, 3 runs 11:31-11:34, `Module: Game; loaded
+  5760x files`, no LC/bench `SCRIPT (E)`, exit 0. Timings in the write-up's Bench table: traces 20-32 µs a pair,
+  room search 7.5-8 µs, 39-player JSON 140 µs, game_state write 0.31-0.43 ms whatever its size, plugin_state read
+  0.15-0.19 ms (parse 3 µs of it). The file bridge (~10-12 ms/s at 20 Hz) is the biggest LC cost and does not
+  grow with players. Headless server has no room models (0 of 123 houses), so #4 is untimed: needs WB play mode.
+  Wiki: File IO costs (lifecycle-timing-io), server trace/search costs + no room models on a dedicated server
+  (world-editor-traces).
