@@ -362,5 +362,5 @@ session; update after each meaningful step and before ending one. Never rewrite 
   write, 16 -> 62.5 vs 67.5, 21 -> 105 vs 182.5 (new 64 caches vs old 16/32). Thrash confirmed past 16; small on
   Arland's buildings (<=28 portals), extrapolated large for the 310-portal apartment (not measured). Raw in
   docs/investigations/bench/2026-11-18-rooms-bench-raw.txt.
-- Our Workbench (PID 6240) left in play mode: the MCP reported edit mode and refused `wb_stop`, and Duke may have
-  answered its Script Authorization dialog, so it was not closed by me.
+- Our Workbench (PID 6240) stuck in play mode (MCP reported edit mode, refused `wb_stop`, polite taskkill ignored);
+  closed with `taskkill /F` at Duke's go (nothing unsaved).
