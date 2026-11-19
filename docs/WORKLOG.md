@@ -364,3 +364,14 @@ session; update after each meaningful step and before ending one. Never rewrite 
   docs/investigations/bench/2026-11-18-rooms-bench-raw.txt.
 - Our Workbench (PID 6240) stuck in play mode (MCP reported edit mode, refused `wb_stop`, polite taskkill ignored);
   closed with `taskkill /F` at Duke's go (nothing unsaved).
+
+## 2026-11-18 (radio terrain survey)
+- Researched vanilla vs 506 IRRU vs TFAR vs ACRE2 vs LC radio terrain: docs/research/2026-11-18-radio-terrain-vanilla-506-tfar-acre.md
+  (source reading only, nothing run). Vanilla has no terrain term; 506 changes audio only (off by default) with
+  altitude/10 km/triple-ridge flaws; nothing to port for terrain, jammer worth a look for EW.
+
+## 2026-11-19 (radio terrain bench)
+- Benched the terrain trace (docs/investigations/2026-11-19-radio-terrain-bench.md): ~40 us a link at 128
+  samples, under 1 ms/s worst case. Retrace threshold 10 m -> 0.5% of link length (10-50 m) in LC_RadioLinks:
+  70 m/s, 5 x 8 km links 52.5 -> 20 us a call. Engine compile OK on our Diag server (Everon, 22:29). Not run in
+  game; accuracy within a 50 m move not measured. `tools/run_bench.ps1` gained `-Flag`.

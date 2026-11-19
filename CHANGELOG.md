@@ -15,6 +15,9 @@ Not yet run in game or in TeamSpeak.
 
 ### Performance with many players
 
+- **Radio terrain from fast vehicles.** The terrain to each transmitter was traced again every 10 m you
+  moved, so a 70 m/s aircraft retraced every link seven times a second. It now waits for 0.5% of the
+  link's length (10-50 m): about 1.4 times a second on an 8 km link.
 - **Towns with players in many buildings.** Lima Charlie remembered the doors and windows of 16 buildings
   at a time. With people inside more buildings than that nearby, it forgot each one just before needing it
   again and read every door and window again many times a second. It now keeps 64.

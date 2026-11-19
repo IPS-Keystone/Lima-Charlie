@@ -1,0 +1,52 @@
+## logs_2026-11-19_22-26-53
+22:27:05.259 [LCB] terrain start
+22:27:05.259 [LCB] world bounds <-129.755,-63.413,-162.326> .. <3913.07,199.497,3802.65>
+22:27:05.336 [LCB] GetSurfaceY: 200000 calls in 55 ms (loop alone 22 ms) = 0.165 us per lookup (1)
+22:27:05.346 [LCB] hills 500 m: 1000 links in 7 ms = 7 us per link; blocked 769, 1.25878 hills per blocked link
+22:27:05.377 [LCB] hills 2000 m: 949 links in 25 ms = 26.3435 us per link; blocked 917, 1.72628 hills per blocked link
+22:27:05.410 [LCB] hills 3200 m: 68 links in 3 ms = 44.1176 us per link; blocked 68, 1.70588 hills per blocked link
+22:27:05.434 [LCB] hills 6000 m: no pairs fit the map
+22:27:05.465 [LCB] hills 10000 m: no pairs fit the map
+22:27:05.468 [LCB] links update 1 x 3000 m, 400 calls at 50 ms: listener still 1 ms (2.5 us a call), moving 0 ms (0 us a call); BuildJson 2.5 us (37 bytes)
+22:27:05.506 [LCB] links update 5 x 3000 m, 400 calls at 50 ms: listener still 3 ms (7.5 us a call), moving 32 ms (80 us a call); BuildJson 10 us (187 bytes)
+22:27:05.518 [LCB] links update 5 x 10000 m, 400 calls at 50 ms: listener still 2 ms (5 us a call), moving 7 ms (17.5 us a call); BuildJson 5 us (181 bytes)
+22:27:05.518 [LCB] terrain done
+## logs_2026-11-19_22-27-15
+22:27:37.391 [LCB] terrain start
+22:27:37.391 [LCB] world bounds <-107.382,-100,-100> .. <12348.4,403.207,12654>
+22:27:37.462 [LCB] GetSurfaceY: 200000 calls in 51 ms (loop alone 21 ms) = 0.15 us per lookup (1)
+22:27:37.473 [LCB] hills 500 m: 1000 links in 8 ms = 8 us per link; blocked 724, 1.20994 hills per blocked link
+22:27:37.506 [LCB] hills 2000 m: 970 links in 30 ms = 30.9278 us per link; blocked 873, 1.62085 hills per blocked link
+22:27:37.553 [LCB] hills 3200 m: 977 links in 43 ms = 44.0123 us per link; blocked 905, 1.78895 hills per blocked link
+22:27:37.596 [LCB] hills 6000 m: 1000 links in 38 ms = 38 us per link; blocked 975, 2.24615 hills per blocked link
+22:27:37.630 [LCB] hills 10000 m: 531 links in 21 ms = 39.548 us per link; blocked 530, 2.73774 hills per blocked link
+22:27:37.644 [LCB] links update 1 x 3000 m, 400 calls at 50 ms: listener still 1 ms (2.5 us a call), moving 12 ms (30 us a call); BuildJson 2.5 us (43 bytes)
+22:27:37.713 [LCB] links update 5 x 3000 m, 400 calls at 50 ms: listener still 5 ms (12.5 us a call), moving 59 ms (147.5 us a call); BuildJson 12.5 us (215 bytes)
+22:27:37.714 [LCB] links update 5 x 10000 m: does not fit the map
+22:27:37.714 [LCB] terrain done
+## logs_2026-11-19_22-28-39
+22:28:58.754 [LCB] terrain start
+22:28:58.754 [LCB] world bounds <-107.382,-100,-100> .. <12348.4,403.207,12654>
+22:28:58.824 [LCB] GetSurfaceY: 200000 calls in 49 ms (loop alone 21 ms) = 0.14 us per lookup (1)
+22:28:58.833 [LCB] hills 500 m: 1000 links in 6 ms = 6 us per link; blocked 760, 1.20789 hills per blocked link
+22:28:58.860 [LCB] hills 2000 m: 973 links in 24 ms = 24.666 us per link; blocked 865, 1.6104 hills per blocked link
+22:28:58.902 [LCB] hills 3200 m: 988 links in 39 ms = 39.4737 us per link; blocked 927, 1.73031 hills per blocked link
+22:28:58.944 [LCB] hills 6000 m: 1000 links in 38 ms = 38 us per link; blocked 980, 2.26122 hills per blocked link
+22:28:58.974 [LCB] hills 10000 m: 482 links in 18 ms = 37.3444 us per link; blocked 481, 2.82121 hills per blocked link
+22:28:58.982 [LCB] links update 1 x 3000 m, 400 calls at 50 ms: listener still 2 ms (5 us a call), flying 70 m/s 4 ms (10 us a call); BuildJson 5 us (45 bytes)
+22:28:59.012 [LCB] links update 5 x 3000 m, 400 calls at 50 ms: listener still 4 ms (10 us a call), flying 70 m/s 21 ms (52.5 us a call); BuildJson 12.5 us (208 bytes)
+22:28:59.043 [LCB] links update 5 x 8000 m, 400 calls at 50 ms: listener still 4 ms (10 us a call), flying 70 m/s 21 ms (52.5 us a call); BuildJson 12.5 us (219 bytes)
+22:28:59.043 [LCB] terrain done
+## logs_2026-11-19_22-29-02
+22:29:19.693 [LCB] terrain start
+22:29:19.693 [LCB] world bounds <-107.382,-100,-100> .. <12348.4,403.207,12654>
+22:29:19.781 [LCB] GetSurfaceY: 200000 calls in 64 ms (loop alone 23 ms) = 0.205 us per lookup (1)
+22:29:19.790 [LCB] hills 500 m: 997 links in 7 ms = 7.02106 us per link; blocked 736, 1.22283 hills per blocked link
+22:29:19.829 [LCB] hills 2000 m: 973 links in 34 ms = 34.9435 us per link; blocked 885, 1.57062 hills per blocked link
+22:29:19.875 [LCB] hills 3200 m: 984 links in 42 ms = 42.6829 us per link; blocked 918, 1.79412 hills per blocked link
+22:29:19.919 [LCB] hills 6000 m: 1000 links in 40 ms = 40 us per link; blocked 978, 2.23517 hills per blocked link
+22:29:19.951 [LCB] hills 10000 m: 501 links in 20 ms = 39.9202 us per link; blocked 497, 2.84708 hills per blocked link
+22:29:19.956 [LCB] links update 1 x 3000 m, 400 calls at 50 ms: listener still 1 ms (2.5 us a call), flying 70 m/s 3 ms (7.5 us a call); BuildJson 0 us (40 bytes)
+22:29:19.976 [LCB] links update 5 x 3000 m, 400 calls at 50 ms: listener still 4 ms (10 us a call), flying 70 m/s 13 ms (32.5 us a call); BuildJson 7.5 us (204 bytes)
+22:29:19.995 [LCB] links update 5 x 8000 m, 400 calls at 50 ms: listener still 5 ms (12.5 us a call), flying 70 m/s 8 ms (20 us a call); BuildJson 15 us (236 bytes)
+22:29:19.995 [LCB] terrain done

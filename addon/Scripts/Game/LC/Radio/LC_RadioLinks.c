@@ -21,7 +21,11 @@ class LC_RadioLink
 class LC_RadioLinks
 {
 	protected static const int REFRESH_MS = 1000;
-	protected static const float MOVE_REFRESH_M = 10;
+	//! Either end moving this far retraces the link: 0.5% of its length, 10-50 m. A fixed 10 m retraced a
+	//! 70 m/s aircraft's links 7 times a second; a 10 m move on a 10 km link changes nothing heard.
+	protected static const float MOVE_REFRESH_SHARE = 0.005;
+	protected static const float MOVE_REFRESH_MIN_M = 10;
+	protected static const float MOVE_REFRESH_MAX_M = 50;
 	//! A link the plugin stopped asking about this long ago is dropped from the file
 	protected static const int STALE_MS = 1000;
 	//! The plugin's requests change at most this often, and a 10 m move takes far longer than this
@@ -56,7 +60,6 @@ class LC_RadioLinks
 			m_iRevision++;
 
 		PlayerManager playerManager = GetGame().GetPlayerManager();
-		float moveSq = MOVE_REFRESH_M * MOVE_REFRESH_M;
 		foreach (int playerId, vector announcedPosition : requests)
 		{
 			// A streamed-in transmitter's head is more current than the position in its last announcement
@@ -69,8 +72,13 @@ class LC_RadioLinks
 			if (link)
 				link.m_iLastRequestedTick = now;
 
-			if (link && now < link.m_iNextTick && vector.DistanceSq(link.m_vFrom, from) < moveSq && vector.DistanceSq(link.m_vTo, listenerPosition) < moveSq)
-				continue;
+			if (link && now < link.m_iNextTick)
+			{
+				float move = Math.Clamp(vector.DistanceXZ(from, listenerPosition) * MOVE_REFRESH_SHARE, MOVE_REFRESH_MIN_M, MOVE_REFRESH_MAX_M);
+				float moveSq = move * move;
+				if (vector.DistanceSq(link.m_vFrom, from) < moveSq && vector.DistanceSq(link.m_vTo, listenerPosition) < moveSq)
+					continue;
+			}
 
 			float clearance = LC_Terrain.Hills(from, listenerPosition, m_aHills) * terrainFactor;
 			for (int i = 0; i < m_aHills.Count(); i++)

@@ -246,6 +246,12 @@ ignoring the first and last 10 m so standing on a slope does not block your own 
 the ground rises above that line is one hill, and its height is the most it rises above it, up to 250 m.
 Ground dipping back below the line separates one hill from the next. The highest eight are sent.
 
+The game only traces links the plugin asks for: live transmissions on a frequency you are tuned to and
+within the radio's range. Each link is kept and traced again after a second, or sooner when either end
+moves 0.5% of the link's length (at least 10 m, at most 50 m). One trace costs 7 µs at 500 m and about
+40 µs from 3.2 km on (128 height lookups), so five links followed from a 70 m/s aircraft cost 0.3-0.7 ms
+a second (bench, 19 November).
+
 Each hill takes a share of the radio's range, and several hills each take their share of what the others
 leave. The first metres of a hill count most, no single hill takes more than 80%, and all of them together
 never more than 90%, so a radio is never dead at point blank. Where a hill stands along the path does not

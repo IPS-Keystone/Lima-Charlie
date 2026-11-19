@@ -6,6 +6,7 @@ param(
     [string]$Profile = "$PSScriptRoot\..\build\bench",
     [int]$TimeoutSec = 420,
     [int]$MinFreeMb = 4000,
+    [string]$Flag = "lcBench",
     [string]$Exe = "C:\Program Files (x86)\Steam\steamapps\common\Arma Reforger Server\ArmaReforgerServerDiag.exe"
 )
 # Too little free RAM: "Out of memory" at terrain load, a 5 minute hang, then a crash (wiki, 2026-11-16)
@@ -17,7 +18,7 @@ if ($freeMb -lt $MinFreeMb) {
 $wbAddons = "$env:USERPROFILE\Documents\My Games\ArmaReforgerWorkbench\addons"
 $gproj = "$wbAddons\LC Bench\LC Bench.gproj"
 $exeDir = Split-Path $Exe
-$args = "-gproj=`"$gproj`" -server `"$World`" -addonsDir `"$wbAddons,$exeDir\addons`" -addons 6B1C0A7E5D3F9A21 -profile `"$Profile`" -maxFPS 30 -nothrow -lcBench"
+$args = "-gproj=`"$gproj`" -server `"$World`" -addonsDir `"$wbAddons,$exeDir\addons`" -addons 6B1C0A7E5D3F9A21 -profile `"$Profile`" -maxFPS 30 -nothrow -$Flag"
 Write-Output "CMD: $Exe $args"
 $p = Start-Process -FilePath $Exe -ArgumentList $args -WorkingDirectory $exeDir -PassThru -WindowStyle Minimized
 Write-Output "PID: $($p.Id)"
