@@ -394,3 +394,8 @@ session; update after each meaningful step and before ending one. Never rewrite 
   Oracle: 30-character bench rerun 17:35, LC now flat 21-24 us over 135k traces vs old reused 684 -> 4119 us;
   compile clean. Summary field renamed `session` (running trace count). CHANGELOG updated. Still open: the
   summary line in a real client log; port to the 3.0 DEV addon (same member param there).
+- Whole-client soak (Duke asked: anything else degrading?), WB play mode GM_Arland, 30 stand-in players via
+  new protected writer hooks `CollectPlayerIds`/`GetPlayerEntity` (bench-only overrides; no behaviour change):
+  15 min at full write rate, LC tick 23-31 ms/s and 98-108 fps with no trend; trace cost flat. Writes (~1.6 ms
+  each with ~27 nearby) are LC's main crowd cost, not traces. Trace volume too low there to show the fix's gain
+  (benches show that). Write-up section added; raw in docs/investigations/bench/.

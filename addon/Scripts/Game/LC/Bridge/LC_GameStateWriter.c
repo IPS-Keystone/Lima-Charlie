@@ -445,7 +445,7 @@ class LC_GameStateWriter
 
 		json += ",\"players\":[";
 		m_aPlayerIds.Clear();
-		playerManager.GetPlayers(m_aPlayerIds);
+		CollectPlayerIds(playerManager, m_aPlayerIds);
 		LC_PluginStateReader reader = client.GetPluginState();
 		float maxDistanceSq = NEARBY_RANGE_M * NEARBY_RANGE_M;
 		m_iTraceBudget = OCCLUSION_BUDGET;
@@ -521,7 +521,7 @@ class LC_GameStateWriter
 			}
 
 			// Only players whose character is streamed in on this client
-			IEntity entity = playerManager.GetPlayerControlledEntity(playerId);
+			IEntity entity = GetPlayerEntity(playerManager, playerId);
 			if (!entity)
 			{
 				SetFar(sample, now + ABSENT_RECHECK_MS);
@@ -808,6 +808,21 @@ class LC_GameStateWriter
 		sample.m_iTracedTick = now;
 		sample.m_bRetrace = false;
 		return sample.m_fMuffle;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The players this write goes through. Separate so a local soak test can stand AI characters in for
+	//! players (addons\LC Bench, never published); the mod itself only ever asks the player manager.
+	protected void CollectPlayerIds(notnull PlayerManager playerManager, notnull array<int> playerIds)
+	{
+		playerManager.GetPlayers(playerIds);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A player's character, if it is streamed in here. Separate for the same reason as CollectPlayerIds.
+	protected IEntity GetPlayerEntity(notnull PlayerManager playerManager, int playerId)
+	{
+		return playerManager.GetPlayerControlledEntity(playerId);
 	}
 
 	//------------------------------------------------------------------------------------------------

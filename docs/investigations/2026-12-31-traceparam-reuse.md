@@ -98,3 +98,41 @@ caller's exclude list for it. The bench copies now keep the old reused behaviour
 
 The frame rate still fell, because the old reused copy ran beside LC in the same frames. Still to do:
 see the summary line's `us each` stay flat against `session` in a real client log.
+
+## Whole-client soak, fixed code only (31 Dec, Workbench play mode, GM_Arland)
+Question (Duke): with the old copy out of the way, does anything else in the mod make frames worse over time?
+`bench/2026-12-31-LCB_SoakBench.c`, armed by the file `$profile:LCBench/soak.txt`:
+- LC's real client loop (`LC_Client.Tick`: reader, radio links, writer with rooms, traces, JSON and the
+  bridge file, HUD) runs with 30 riflemen standing in for players around a listener character, in the
+  same Arland town as the benches.
+- 6 of them "talk" at a time, changing every 5 s. 6 are moved every 3 s. 4 vehicles are parked among them.
+- The plugin is reported as running, so the writer uses its real rates.
+- Regular diagnostics are on, so LC's own summary line is in the log.
+- Hooks: the writer gets its player list and player entities through two new protected methods
+  (`CollectPlayerIds`, `GetPlayerEntity`) that the bench overrides. The mod's own behaviour is unchanged.
+- Raw output: `bench/2026-12-31-soak-full-rate-raw.txt`.
+
+| Minute | Frames/s | LC tick ms per s | µs per tick | Writes | Traces (TraceMove), µs each |
+|---|---|---|---|---|---|
+| 1 | 105.0 | 27.3 | 260 | 949 | 218, 69 |
+| 4 | 108.4 | 23.0 | 212 | 844 | 304, 53 |
+| 8 | 102.2 | 28.6 | 280 | 982 | 217, 37 |
+| 12 | 107.7 | 25.2 | 234 | 919 | 272, 59 |
+| 15 | 98.1 | 31.1 | 317 | 1,107 | 268, 60 |
+
+- **No growth over 15 minutes.** LC's tick cost stays at 23-31 ms a second (2.3-3.1% of a second) and the
+  frame rate at 98-108, with no trend. The worst LC tick in any minute was 2-29 ms.
+- With the fix, a trace costs 32-85 µs, and that does not climb with the session count either.
+- What LC costs here is not traces (about 0.25 ms a second): it is the writes. About 17 a second with 23-28
+  players nearby, roughly 1.6 ms each (JSON for every nearby player plus the file write, as the
+  18 Nov bench measured). It is flat, but it is the biggest LC cost with a crowd.
+- An earlier run (`bench/2026-12-31-soak-noplugin-rate-raw.txt`) had no plugin, so the writer stayed at
+  its 500 ms no-plugin rate: 14 ms/s, also flat for 15 minutes.
+
+### What the soak cannot show
+- **That the fix helps.** The stand-ins move little, so only about 4 traces a second came due, 3,700
+  in 15 minutes. At that count the old reused param would only have added about 0.1 ms a trace. Real
+  players move all the time and can reach the writer's cap (3 pairs a write, up to about 100 traces a second).
+  The benches above are the evidence for the fix.
+- One client, Workbench play mode, stand-ins rather than replicated players: no network, no other clients'
+  plugin traffic, no server load. AI hearing (server) was not driven: nobody local talked.
