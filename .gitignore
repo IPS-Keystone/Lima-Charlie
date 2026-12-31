@@ -19,3 +19,6 @@ desktop.ini
 CLAUDE.md
 .mcp.json
 mcp.json
+
+# Local bench/test output (tools/run_bench.ps1 logs, profiles)
+build/

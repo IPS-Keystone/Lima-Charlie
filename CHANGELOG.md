@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased (branch perf/40-player-pass)
+## Unreleased (branch perf/40-player-pass, merged to main 31 December)
 
-On top of 2.0.8. Bridge protocol unchanged (9); every change works against a 2.0.8 mod or plugin on the
-other side. Compiles in the engine (dedicated server, 18 November) and the plugin passes its offline tests.
-Not yet run in game or in TeamSpeak.
+On top of 2.0.8; version numbers not yet bumped. Bridge protocol unchanged (9); every change works against
+a 2.0.8 mod or plugin on the other side. Compiles in the engine (dedicated Diag server, 31 December), the
+release check is clean, and the plugin passes its offline tests. Soak-tested in Workbench play mode with 30
+stand-in players jogging round a town, 6 talking at a time: LC's whole client loop stayed at about 3% of each
+second, with no rise over 15 minutes. Not yet run on a real server or in TeamSpeak.
 
 ### Bug fixes
 
@@ -18,8 +20,9 @@ Not yet run in game or in TeamSpeak.
 - **Frame drops that got worse the longer you played.** Every wall check went through one engine trace
   object kept for the whole session. Reused with the same exclude list, that object gets a little slower
   with every check, without limit: about 1 ms a check after 40,000 checks and 7 ms after 187,000, against
-  a steady 0.02 ms. Over a long, busy op a client, and the server's AI hearing, could get well into that
-  range (estimated from benches; not yet measured in a real session). Each check now uses a new trace object. In every version since 1.0.0.
+  a steady 0.02 ms. In the soak test the old code's cost per check tripled within 6 minutes, while the
+  fixed code stayed flat. A long, busy op would have pushed a client, and the server's AI hearing, well into
+  that range. Each check now uses a new trace object. In every version since 1.0.0.
 - **Radio terrain from fast vehicles.** The terrain to each transmitter was traced again every 10 m you
   moved, so a 70 m/s aircraft retraced every link seven times a second. It now waits for 0.5% of the
   link's length (10-50 m): about 1.4 times a second on an 8 km link.
@@ -32,6 +35,16 @@ Not yet run in game or in TeamSpeak.
   checks, the cost of each one and the session's running count, so a slowdown like the one above shows up.
 - **Plugin:** the once-a-second radio level line in the TeamSpeak log now only appears with the server's
   `diagnostics` set to `COMPREHENSIVE`, as the game's own per-second lines do.
+
+### Cleanup
+
+- **The "WorkbenchTestWorld" scenario is gone.** A Workbench test world had shipped in the mod since 1.0.0
+  and showed up in the scenario list. Nothing used it.
+- The source PNGs of the voice level icons moved out of the mod to `art/voice-level/`; the mod keeps the
+  imported textures it uses.
+- Removed an unused plugin-state helper (`IsAnyPlayerTalking`).
+- The game-state writer now reads its player list through two small overridable methods, so a local soak
+  test can stand AI characters in for players. Behaviour is unchanged.
 
 ## 2.0.8 — mod 2.0.8, plugin 2.0.8 (testing, unreleased)
 

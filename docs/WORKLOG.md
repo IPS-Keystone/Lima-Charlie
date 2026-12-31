@@ -10,10 +10,10 @@ session; update after each meaningful step and before ending one. Never rewrite 
 - Verified in multiplayer earlier: attenuation, muffling, range switching (2-player test, 2026-09-14).
 
 ## To do
-- `perf/40-player-pass` (2026-11-18): compiles in the engine and benched (see its write-up); not run in game.
-  Duke's call on version and merge; a recorded crowd session in a town is the oracle for the room-cache fix.
-  `plugin/build/LimaCharlie_2.0.8.ts3_plugin` was rebuilt from this branch and no longer matches the 2.0.8
-  handed out: bump `lc_version.h` before giving anyone a build from it.
+- `perf/40-player-pass` merged to `main` and pushed (2026-12-31, Duke's request), version **not** bumped:
+  `plugin/build/LimaCharlie_2.0.8.ts3_plugin` and the mod still say 2.0.8 but differ from the 2.0.8 handed
+  out. Bump `lc_version.h` + `LC_Version.VERSION` before giving anyone a build. Still open: a real-server
+  crowd session (summary line `trace time` should stay flat); port the TraceParam fix to the 3.0 DEV addon.
 - Branch `hearing-hook` (2.0.5, testing): `LC_Hearing` hook for ear-pro mods (OTAC Ear Pro compat first).
   Built + offline tests pass; Workbench Game module compiles. Not yet run in game: needs a compat (or a
   test caller) and a 2-client TeamSpeak listening test. Release number (2.0.5 vs 2.1.0) is Duke's call.
@@ -402,3 +402,9 @@ session; update after each meaningful step and before ending one. Never rewrite 
 - Walking soak (all 30 jogging), 6 min old vs 6 min fixed: old per-trace 50 -> 164 us, fixed 42-61 us flat;
   frame rate / LC tick (~29 ms/s) identical, since LC only traces ~7/s here. Old bug ~ +10 ms/s after ~75 min at
   this rate (estimate), worse with busier sessions; server AI hearing untested. Write-up section added.
+- Cleanup before merge (Duke's request): removed the shipped `WorkbenchTestWorld` scenario (worlds/testWorld*,
+  Missions/testWorld.conf; Duke chose removal), moved the voice-level source PNGs to `art/voice-level/`, removed
+  unused `LC_PluginStateReader.IsAnyPlayerTalking`, ignored `build/`. Kept `LC_Hearing.SetLocalProfile` (public hook).
+  `git rm` through the `addon` junction deleted the junction (recreated with mklink /J; addon intact; GOTCHAS).
+  Evidence: release check 0 warnings; Diag server compile 18:58 `Module: Game; loaded 5771x files`, no script
+  errors; plugin build.bat "All checks passed". CHANGELOG "Unreleased" section finished.

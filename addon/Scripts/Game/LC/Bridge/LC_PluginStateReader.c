@@ -324,13 +324,6 @@ class LC_PluginStateReader
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! True while the plugin hears any peer talking in TeamSpeak
-	bool IsAnyPlayerTalking()
-	{
-		return !m_TalkingPlayers.IsEmpty();
-	}
-
-	//------------------------------------------------------------------------------------------------
 	//! Everyone the plugin hears talking in TeamSpeak, by player id
 	set<int> GetTalkingPlayers()
 	{
