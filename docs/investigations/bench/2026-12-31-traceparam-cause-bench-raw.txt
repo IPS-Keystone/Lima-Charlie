@@ -1,0 +1,12 @@
+17:27:36.691  SCRIPT       : Module: GameLib; loaded 512x files; 664x classes; used 834K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE"; CRC32: a2fafa86
+17:27:38.068  SCRIPT       : Module: Game; loaded 5770x files; 11198x classes; used 31711K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE,ENABLE_BASE_DESTRUCTION,BUDGET_OPTIMIZATION_CHECKS,DEBUG,RESPAWN_TIMER_COMPONENT_DEBUG,DEBUG_CONFIGURABLE_DIALOGS,DISABLE_WEAPON_SWITCHING,SCRIPTED_AIM_MODIFIER_DEBUG"; CRC32: 5d3897ad
+17:27:49.031 SCRIPT       : [LCB] traceparam start
+17:27:49.992 SCRIPT       : [LCB] traceparam after 5000 uses: LC (reassign 2) 69.8 us; set once (2) 68.4 us; reassign empty 9.0 us; Exclude single 7.8 us; fresh param (2) 10.4 us; new array each (2) 22.2 us;
+17:27:52.224 SCRIPT       : [LCB] traceparam after 10000 uses: LC (reassign 2) 190.6 us; set once (2) 209.4 us; reassign empty 10.6 us; Exclude single 9.2 us; fresh param (2) 15.8 us; new array each (2) 11.0 us;
+17:27:55.439 SCRIPT       : [LCB] traceparam after 15000 uses: LC (reassign 2) 279.2 us; set once (2) 322.2 us; reassign empty 9.0 us; Exclude single 7.8 us; fresh param (2) 9.6 us; new array each (2) 14.8 us;
+17:27:59.836 SCRIPT       : [LCB] traceparam after 20000 uses: LC (reassign 2) 406.4 us; set once (2) 420.2 us; reassign empty 13.6 us; Exclude single 12.4 us; fresh param (2) 13.6 us; new array each (2) 13.4 us;
+17:28:05.752 SCRIPT       : [LCB] traceparam after 25000 uses: LC (reassign 2) 582.8 us; set once (2) 547.0 us; reassign empty 13.8 us; Exclude single 13.2 us; fresh param (2) 13.4 us; new array each (2) 13.2 us;
+17:28:12.526 SCRIPT       : [LCB] traceparam after 30000 uses: LC (reassign 2) 641.4 us; set once (2) 658.4 us; reassign empty 12.4 us; Exclude single 12.4 us; fresh param (2) 14.2 us; new array each (2) 15.8 us;
+17:28:20.664 SCRIPT       : [LCB] traceparam after 35000 uses: LC (reassign 2) 800.0 us; set once (2) 773.8 us; reassign empty 13.4 us; Exclude single 13.0 us; fresh param (2) 14.6 us; new array each (2) 12.8 us;
+17:28:30.107 SCRIPT       : [LCB] traceparam after 40000 uses: LC (reassign 2) 917.4 us; set once (2) 915.2 us; reassign empty 12.6 us; Exclude single 14.0 us; fresh param (2) 14.4 us; new array each (2) 14.8 us;
+17:28:30.107 SCRIPT       : [LCB] traceparam done

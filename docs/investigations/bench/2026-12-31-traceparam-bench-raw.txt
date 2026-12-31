@@ -1,0 +1,15 @@
+16:55:29.689  SCRIPT       : Module: GameLib; loaded 512x files; 664x classes; used 834K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE"; CRC32: a2fafa86
+16:55:31.212  SCRIPT       : Module: Game; loaded 5769x files; 11192x classes; used 31690K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE,ENABLE_BASE_DESTRUCTION,BUDGET_OPTIMIZATION_CHECKS,DEBUG,RESPAWN_TIMER_COMPONENT_DEBUG,DEBUG_CONFIGURABLE_DIALOGS,DISABLE_WEAPON_SWITCHING,SCRIPTED_AIM_MODIFIER_DEBUG"; CRC32: 85b1b8b6
+16:55:39.097 SCRIPT       : [LCB] traceparam start
+16:55:39.123 SCRIPT       : [LCB] traceparam pairs 500, blocked 82, disagreements 0
+16:55:39.602 SCRIPT       : [LCB] traceparam after 10500 traces per object: reused 16.1 us, reused no reset 16.5 us, fresh 15.3 us
+16:55:39.908 SCRIPT       : [LCB] traceparam after 20500 traces per object: reused 10.9 us, reused no reset 10.2 us, fresh 9.3 us
+16:55:40.169 SCRIPT       : [LCB] traceparam after 30500 traces per object: reused 8.6 us, reused no reset 8.6 us, fresh 8.9 us
+16:55:40.453 SCRIPT       : [LCB] traceparam after 40500 traces per object: reused 9.8 us, reused no reset 9.4 us, fresh 9.2 us
+16:55:40.743 SCRIPT       : [LCB] traceparam after 50500 traces per object: reused 8.8 us, reused no reset 8.2 us, fresh 11.9 us
+16:55:41.008 SCRIPT       : [LCB] traceparam after 60500 traces per object: reused 8.6 us, reused no reset 8.2 us, fresh 9.8 us
+16:55:41.283 SCRIPT       : [LCB] traceparam after 70500 traces per object: reused 8.8 us, reused no reset 8.3 us, fresh 10.3 us
+16:55:41.557 SCRIPT       : [LCB] traceparam after 80500 traces per object: reused 9.5 us, reused no reset 9 us, fresh 9 us
+16:55:41.850 SCRIPT       : [LCB] traceparam after 90500 traces per object: reused 8.4 us, reused no reset 10.9 us, fresh 9.9 us
+16:55:42.112 SCRIPT       : [LCB] traceparam after 100500 traces per object: reused 9 us, reused no reset 8.6 us, fresh 8.5 us
+16:55:42.112 SCRIPT       : [LCB] traceparam done

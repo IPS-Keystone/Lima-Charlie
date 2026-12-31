@@ -1,0 +1,19 @@
+﻿17:14:24.045  SCRIPT       : Module: GameLib; loaded 512x files; 664x classes; used 834K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE"; CRC32: a2fafa86
+17:14:25.695  SCRIPT       : Module: Game; loaded 5770x files; 11196x classes; used 31705K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE,ENABLE_BASE_DESTRUCTION,BUDGET_OPTIMIZATION_CHECKS,DEBUG,RESPAWN_TIMER_COMPONENT_DEBUG,DEBUG_CONFIGURABLE_DIALOGS,DISABLE_WEAPON_SWITCHING,SCRIPTED_AIM_MODIFIER_DEBUG"; CRC32: b2652c2d
+17:14:34.142 SCRIPT       : [LCB] traceparam long start
+17:14:34.161 SCRIPT       : [LCB] GetTickCount smallest step 1 ms over 20 steps
+17:14:34.860 SCRIPT       : [LCB] houses found 126, town centre <3145.54,14.346,2713.58> with 20 houses within 80 m
+17:14:35.140 SCRIPT       : [LCB] spawned 30 characters, 4 vehicles
+17:15:40.178 SCRIPT       : [LCB] long minute 1: reused 643.89 us/TraceMove (38614 this minute, uses 38614), fresh 21.47 us/TraceMove (38614), pairs 21612, blocked 78.7 pct, frames/s 30.0
+17:16:40.213 SCRIPT       : [LCB] long minute 2: reused 1851.30 us/TraceMove (29858 this minute, uses 68472), fresh 19.53 us/TraceMove (29858), pairs 16896, blocked 76.7 pct, frames/s 23.5
+17:17:40.285 SCRIPT       : [LCB] long minute 3: reused 2836.17 us/TraceMove (20161 this minute, uses 88633), fresh 20.49 us/TraceMove (20161), pairs 11556, blocked 74.5 pct, frames/s 16.0
+17:18:40.348 SCRIPT       : [LCB] long minute 4: reused 3511.63 us/TraceMove (16166 this minute, uses 104799), fresh 20.97 us/TraceMove (16166), pairs 9384, blocked 72.3 pct, frames/s 13.0
+17:19:40.430 SCRIPT       : [LCB] long minute 5: reused 4092.10 us/TraceMove (14202 this minute, uses 119001), fresh 22.11 us/TraceMove (14202), pairs 8124, blocked 74.8 pct, frames/s 11.3
+17:20:40.532 SCRIPT       : [LCB] long minute 6: reused 4087.06 us/TraceMove (14151 this minute, uses 133152), fresh 20.63 us/TraceMove (14151), pairs 7848, blocked 80.3 pct, frames/s 10.9
+17:21:40.603 SCRIPT       : [LCB] long minute 7: reused 5185.93 us/TraceMove (11144 this minute, uses 144296), fresh 21.81 us/TraceMove (11144), pairs 6156, blocked 81.0 pct, frames/s 8.6
+17:22:40.774 SCRIPT       : [LCB] long minute 8: reused 5618.96 us/TraceMove (10348 this minute, uses 154644), fresh 18.36 us/TraceMove (10348), pairs 5808, blocked 78.2 pct, frames/s 8.1
+17:23:40.760 SCRIPT       : [LCB] long minute 9: reused 6955.33 us/TraceMove (8395 this minute, uses 163039), fresh 22.75 us/TraceMove (8395), pairs 4752, blocked 76.7 pct, frames/s 6.6
+17:24:40.916 SCRIPT       : [LCB] long minute 10: reused 6480.58 us/TraceMove (9037 this minute, uses 172076), fresh 22.02 us/TraceMove (9037), pairs 4908, blocked 84.1 pct, frames/s 6.8
+17:25:40.908 SCRIPT       : [LCB] long minute 11: reused 8320.56 us/TraceMove (7047 this minute, uses 179123), fresh 26.39 us/TraceMove (7047), pairs 4032, blocked 74.8 pct, frames/s 5.6
+17:26:40.884 SCRIPT       : [LCB] long minute 12: reused 7341.29 us/TraceMove (7920 this minute, uses 187043), fresh 24.12 us/TraceMove (7920), pairs 4332, blocked 82.8 pct, frames/s 6.0
+17:26:40.884 SCRIPT       : [LCB] traceparam long done

@@ -15,6 +15,11 @@ Not yet run in game or in TeamSpeak.
 
 ### Performance with many players
 
+- **Frame drops that got worse the longer you played.** Every wall check went through one engine trace
+  object kept for the whole session. Reused with the same exclude list, that object gets a little slower
+  with every check, without limit: about 1 ms a check after 40,000 checks and 7 ms after 187,000, against
+  a steady 0.02 ms. Over a long, busy op a client, and the server's AI hearing, could get well into that
+  range (estimated from benches; not yet measured in a real session). Each check now uses a new trace object. In every version since 1.0.0.
 - **Radio terrain from fast vehicles.** The terrain to each transmitter was traced again every 10 m you
   moved, so a 70 m/s aircraft retraced every link seven times a second. It now waits for 0.5% of the
   link's length (10-50 m): about 1.4 times a second on an 8 km link.
@@ -23,6 +28,8 @@ Not yet run in game or in TeamSpeak.
   again and read every door and window again many times a second. It now keeps 64.
 - **Plugin:** the state it reports back to the game is no longer put together 200 times a second only to
   be written at most 50.
+- **Diagnostics:** the once-a-minute `[LC] summary` line (REGULAR) now also gives the time spent in wall
+  checks, the cost of each one and the session's running count, so a slowdown like the one above shows up.
 - **Plugin:** the once-a-second radio level line in the TeamSpeak log now only appears with the server's
   `diagnostics` set to `COMPREHENSIVE`, as the game's own per-second lines do.
 

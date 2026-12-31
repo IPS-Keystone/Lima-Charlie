@@ -1,0 +1,13 @@
+17:34:55.036  SCRIPT       : Module: GameLib; loaded 512x files; 664x classes; used 834K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE"; CRC32: a2fafa86
+17:34:56.535  SCRIPT       : Module: Game; loaded 5770x files; 11198x classes; used 31713K of static memory; defines: "ENF_WB,PLATFORM_WINDOWS,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE,ENABLE_BASE_DESTRUCTION,BUDGET_OPTIMIZATION_CHECKS,DEBUG,RESPAWN_TIMER_COMPONENT_DEBUG,DEBUG_CONFIGURABLE_DIALOGS,DISABLE_WEAPON_SWITCHING,SCRIPTED_AIM_MODIFIER_DEBUG"; CRC32: dfb39e54
+17:35:07.739 SCRIPT       : [LCB] traceparam long start
+17:35:07.759 SCRIPT       : [LCB] GetTickCount smallest step 1 ms over 20 steps
+17:35:08.360 SCRIPT       : [LCB] houses found 126, town centre <3145.54,14.346,2713.58> with 20 houses within 80 m
+17:35:08.630 SCRIPT       : [LCB] spawned 30 characters, 4 vehicles
+17:36:13.672 SCRIPT       : [LCB] long minute 1: old reused 684.36 us/TraceMove (38351 this minute, uses 38351), LC now 23.99 us/TraceMove (38351), pairs 21612, blocked 77.5 pct, frames/s 30.0
+17:37:13.701 SCRIPT       : [LCB] long minute 2: old reused 2082.41 us/TraceMove (26648 this minute, uses 64999), LC now 24.28 us/TraceMove (26648), pairs 15228, blocked 75.0 pct, frames/s 21.1
+17:38:13.755 SCRIPT       : [LCB] long minute 3: old reused 2726.95 us/TraceMove (20729 this minute, uses 85728), LC now 21.08 us/TraceMove (20729), pairs 12024, blocked 72.4 pct, frames/s 16.7
+17:39:13.810 SCRIPT       : [LCB] long minute 4: old reused 2998.17 us/TraceMove (19115 this minute, uses 104843), LC now 21.55 us/TraceMove (19115), pairs 10656, blocked 79.4 pct, frames/s 14.8
+17:40:13.888 SCRIPT       : [LCB] long minute 5: old reused 3478.99 us/TraceMove (16566 this minute, uses 121409), LC now 22.46 us/TraceMove (16566), pairs 9060, blocked 82.8 pct, frames/s 12.6
+17:41:13.988 SCRIPT       : [LCB] long minute 6: old reused 4118.70 us/TraceMove (13993 this minute, uses 135402), LC now 21.87 us/TraceMove (13993), pairs 7884, blocked 77.5 pct, frames/s 10.9
+17:41:13.988 SCRIPT       : [LCB] traceparam long done

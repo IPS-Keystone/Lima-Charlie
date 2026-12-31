@@ -375,3 +375,22 @@ session; update after each meaningful step and before ending one. Never rewrite 
   samples, under 1 ms/s worst case. Retrace threshold 10 m -> 0.5% of link length (10-50 m) in LC_RadioLinks:
   70 m/s, 5 x 8 km links 52.5 -> 20 us a call. Engine compile OK on our Diag server (Everon, 22:29). Not run in
   game; accuracy within a 50 m move not measured. `tools/run_bench.ps1` gained `-Flag`.
+
+## 2026-12-31
+- Outside claim checked: "a reused TraceParam slows TraceMove, LC_Occlusion.m_Trace affected". Not true for LC:
+  100,500 traces through one member param stay ~9 us/trace, same as a fresh param (Diag server, GM_Arland).
+  No code change. Write-up docs/investigations/2026-12-31-traceparam-reuse.md; bench `LCB_TraceParamBench.c`
+  added to `addons\LC Bench` (`-lcBenchTraceParam`), copy + raw output in docs/investigations/bench/. Uncommitted.
+- **Correction, same day:** the claim holds. The first bench used an empty exclude list; with LC's real one (2
+  characters, same array refilled) a reused param grows ~0.023-0.04 ms/trace per 1,000 uses without limit
+  (0.9 ms at 40k; 7 ms at 187k in a 30-character town run, server 30 -> 6 fps). Fresh param, new array per
+  call, empty array or single `Exclude` stay flat. Present since v1.0.0 in `LC_Occlusion.m_Trace` (client
+  writer + server AI hearing). Likely contributor to the game-side frame drops. Fix not applied yet (Duke: branch).
+- Added (uncommitted, `perf/40-player-pass`): REGULAR summary line `trace time N ms over M TraceMove (X us each,
+  param uses U)`, `LC_Occlusion.GetTraceCalls()`; troubleshooting.md documents it. Compiled on Diag server
+  17:14 (`Module: Game; loaded 5770x files`), no script errors. Not yet seen in a real client log.
+- Benches in `addons\LC Bench`: `-lcBenchTraceParamLong` (30 characters, 12 min), `-lcBenchTraceParam` (cause).
+- Fix applied on `perf/40-player-pass` (Duke's pick): `LC_Occlusion.TraceCover` makes a new TraceParam per trace.
+  Oracle: 30-character bench rerun 17:35, LC now flat 21-24 us over 135k traces vs old reused 684 -> 4119 us;
+  compile clean. Summary field renamed `session` (running trace count). CHANGELOG updated. Still open: the
+  summary line in a real client log; port to the 3.0 DEV addon (same member param there).

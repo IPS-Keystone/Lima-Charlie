@@ -35,8 +35,11 @@ class LC_Occlusion
 	//! One decision per prefab, since the answer never changes for a given one
 	protected static ref map<string, bool> s_mSeeThrough = new map<string, bool>();
 
-	protected ref TraceParam m_Trace = new TraceParam();
 	protected ref array<IEntity> m_aExclude = {};
+	//! The caller's exclude list for the traces of the current CountObstacles call
+	protected array<IEntity> m_aTraceExclude;
+	//! TraceMove calls this object has made, for the diagnostic summary, which logs the trace cost against it
+	protected int m_iTraceCalls;
 
 	//! What last blocked a trace, for the diagnostic line: null means terrain or other world geometry
 	protected IEntity m_CoverEntity;
@@ -94,10 +97,7 @@ class LC_Occlusion
 		if (!world)
 			return 0;
 
-		m_Trace.Flags = TraceFlags.DEFAULT | TraceFlags.ANY_CONTACT;
-		m_Trace.LayerMask = EPhysicsLayerDefs.Projectile;
-		m_Trace.ExcludeArray = exclude;
-
+		m_aTraceExclude = exclude;
 		m_CoverEntity = null;
 		m_bCoverIsWorld = false;
 		m_fCoverWidth = 0;
@@ -121,6 +121,13 @@ class LC_Occlusion
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! How many traces this object has made so far
+	int GetTraceCalls()
+	{
+		return m_iTraceCalls;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Whether anything between these two points counts as cover, and what it was.
 	//!
 	//! One trace, with the engine's own filter callback deciding what is worth stopping at, so a path with
@@ -130,13 +137,20 @@ class LC_Occlusion
 	protected bool TraceCover(notnull BaseWorld world, vector from, vector to, out IEntity cover)
 	{
 		cover = null;
-		m_Trace.Start = from;
-		m_Trace.End = to;
-		m_Trace.TraceEnt = null;
-		if (world.TraceMove(m_Trace, FilterCover) >= 1)
+		// A new TraceParam for every trace. One kept and reused with the same non-empty ExcludeArray gets
+		// slower with every use, without limit: 0.9 ms a trace after 40,000 uses and 7 ms after 187,000,
+		// against a flat ~20 us fresh (docs/investigations/2026-12-31-traceparam-reuse.md).
+		TraceParam trace = new TraceParam();
+		trace.Flags = TraceFlags.DEFAULT | TraceFlags.ANY_CONTACT;
+		trace.LayerMask = EPhysicsLayerDefs.Projectile;
+		trace.ExcludeArray = m_aTraceExclude;
+		trace.Start = from;
+		trace.End = to;
+		m_iTraceCalls++;
+		if (world.TraceMove(trace, FilterCover) >= 1)
 			return false;
 
-		cover = m_Trace.TraceEnt;
+		cover = trace.TraceEnt;
 		if (cover)
 		{
 			m_CoverEntity = cover;

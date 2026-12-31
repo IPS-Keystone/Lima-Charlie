@@ -98,13 +98,18 @@ console log first; it usually already holds the answer:
 [LC] radios [...]                      (the radio list, when it changes; checked every 3 s)
 [LC] rooms listener Barn_01 room 2, 96 m3 | layout 4 areas, 5 portals, ... done
 [LC] Plugin stopped answering: no new plugin_state for 3000 ms
-[LC] summary 60 s: writes 620, plugin states 240, nearby avg 3.2 max 6, muffle by rooms 1500 by trace 480, traces 310, room probes 0, tx 4 (8200 ms), rx 6, peers 11 | listener outdoors | layout none
+[LC] summary 60 s: writes 620, plugin states 240, nearby avg 3.2 max 6, muffle by rooms 1500 by trace 480, traces 310, far outdoors 0, room probes 0, trace time 4 ms over 410 TraceMove (9.8 us each, session 52310), tx 4 (8200 ms), rx 6, peers 11 | listener outdoors | layout none
 ```
 
 - **tx / rx** — every transmission sent and heard. A transmission someone says they made that never shows as
   `rx start` here never reached this client's plugin.
 - **summary** — `writes` and `plugin states` are the two halves of the bridge (a stalled plugin shows states
-  near 0); `room probes` above 0 means a building type was being mapped that minute.
+  near 0); `room probes` above 0 means a building type was being mapped that minute. `trace time` is
+  what the voice occlusion traces cost this client that minute. `us each` should stay around 10-30 and
+  not climb with `session`, the running count of traces since this client joined. A climb would mean
+  the reused-`TraceParam` slowdown fixed in this version is back
+  (docs/investigations/2026-12-31-traceparam-reuse.md). The time is summed from
+  whole-millisecond readings, so it is only meaningful over a few hundred traces.
 - The `Plugin ...` state line (always on) now includes `mic muted`.
 
 **COMPREHENSIVE** adds both sides of the bridge once a second, as the old `diagnosticLog` did. That

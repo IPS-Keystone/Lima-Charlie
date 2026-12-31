@@ -216,6 +216,12 @@ class LC_GameStateWriter
 	protected int m_iDiagFromRooms;
 	protected int m_iDiagFromTraces;
 	protected int m_iDiagTraces;
+	//! Milliseconds spent in occlusion traces, summed from whole-millisecond readings around each pair. A
+	//! pair takes ~10 us, so most read 0 and about 1 in 100 reads 1; over a minute's thousands of pairs the
+	//! sum averages out to the real time. Costs one extra GetTickCount a pair.
+	protected int m_iDiagTraceMs;
+	//! m_Occlusion's running trace count at the last summary
+	protected int m_iDiagTraceCalls;
 	protected int m_iDiagFarOutdoors;
 	protected int m_iDiagProbes;
 
@@ -794,6 +800,7 @@ class LC_GameStateWriter
 			sample.m_iCountedTick = now;
 
 		sample.m_fMuffle = m_Occlusion.Compute(listener, listenerPosition, speaker, speakerPosition, known);
+		m_iDiagTraceMs += System.GetTickCount() - tick;
 		if (m_bRoomDiagnostics)
 			sample.m_sCover = m_Occlusion.DescribeCover(m_bRoomLineDue);
 		sample.m_vListener = m_vListenerAnchor;
@@ -942,6 +949,16 @@ class LC_GameStateWriter
 		line += ", nearby avg " + nearbyAverage.ToString(-1, 1) + " max " + m_iDiagNearbyMax.ToString();
 		line += ", muffle by rooms " + m_iDiagFromRooms.ToString() + " by trace " + m_iDiagFromTraces.ToString();
 		line += ", traces " + m_iDiagTraces.ToString() + ", far outdoors " + m_iDiagFarOutdoors.ToString() + ", room probes " + m_iDiagProbes.ToString();
+		// Trace cost against the session's running trace count: a cost that climbs with it is the reused
+		// TraceParam slowdown coming back (docs/investigations/2026-12-31-traceparam-reuse.md)
+		int traceCalls = m_Occlusion.GetTraceCalls();
+		int callsThisMinute = traceCalls - m_iDiagTraceCalls;
+		m_iDiagTraceCalls = traceCalls;
+		float usPerCall = 0;
+		if (callsThisMinute > 0)
+			usPerCall = m_iDiagTraceMs * 1000.0 / callsThisMinute;
+
+		line += ", trace time " + m_iDiagTraceMs.ToString() + " ms over " + callsThisMinute.ToString() + " TraceMove (" + usPerCall.ToString(-1, 1) + " us each, session " + traceCalls.ToString() + ")";
 		line += ", tx " + transmissions.ToString() + " (" + transmitMs.ToString() + " ms), rx " + receptions.ToString();
 		line += ", peers " + client.GetPluginState().GetPeers().ToString();
 		line += " | listener " + m_Rooms.Describe(m_ListenerRoom) + " | layout " + m_Rooms.DescribeLayout(m_ListenerRoom);
@@ -953,6 +970,7 @@ class LC_GameStateWriter
 		m_iDiagFromRooms = 0;
 		m_iDiagFromTraces = 0;
 		m_iDiagTraces = 0;
+		m_iDiagTraceMs = 0;
 		m_iDiagFarOutdoors = 0;
 		m_iDiagProbes = 0;
 	}
