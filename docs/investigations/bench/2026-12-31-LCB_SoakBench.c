@@ -4,7 +4,7 @@
 //! $profile:LCBench/soak_old.txt as well, the writer gets the old reused-TraceParam occlusion for comparison.
 //! 30 riflemen stand in for players around a listener character in the densest town: LC_Client.Tick runs
 //! as usual (reader, radio links, writer with rooms, traces, JSON and the bridge file, HUD), with 6 of the
-//! 30 "talking" at a time, changed every 5 s, and 6 moved every 3 s. One [LCB] soak line a minute with LC's
+//! 30 "talking" at a time, changed every 5 s, and all of them jogging about. One [LCB] soak line a minute with LC's
 //! own tick time and the frame rate, plus LC's own [LC] summary line (regular diagnostics forced on).
 #ifdef WORKBENCH
 modded class SCR_BaseGameMode
@@ -132,12 +132,13 @@ class LCB_Soak
 	protected static const int FAKES = 30;
 	protected static const int TALKERS = 6;
 	protected static const int TALK_CHANGE_MS = 5000;
-	protected static const int MOVE_MS = 3000;
-	protected static const int MOVE_COUNT = 6;
+	//! Every stand-in steps this far this often: 2.4 m/s, a jog (runs 1-2 moved 6 of them every 3 s)
+	protected static const int MOVE_MS = 250;
+	protected static const float STEP_M = 0.6;
 	protected static const float SPREAD_M = 40;
 	protected static const int SETTLE_MS = 5000;
 	protected static const int REPORT_MS = 60000;
-	protected static const int DURATION_MS = 15 * 60000;
+	protected static const int DURATION_MS = 6 * 60000;
 
 	protected static IEntity s_Listener;
 	protected static ref array<IEntity> s_aFakes = {};
@@ -361,11 +362,24 @@ class LCB_Soak
 		if (now >= s_iNextMoveTick)
 		{
 			s_iNextMoveTick = now + MOVE_MS;
-			for (int m = 0; m < MOVE_COUNT; m++)
+			// Everyone takes a step, as a crowd that keeps moving does: their walls come due again all the time
+			foreach (IEntity walker : s_aFakes)
 			{
-				IEntity mover = s_aFakes[Math.RandomInt(0, count)];
-				if (mover)
-					mover.SetOrigin(RandomSpot(world));
+				if (!walker)
+					continue;
+
+				float angle = Math.RandomFloat(0, Math.PI2);
+				vector position = walker.GetOrigin();
+				float x = position[0] + Math.Cos(angle) * STEP_M;
+				float z = position[2] + Math.Sin(angle) * STEP_M;
+				// Back towards the middle once they wander out of the town
+				if (vector.DistanceSqXZ(Vector(x, 0, z), s_vCentre) > SPREAD_M * SPREAD_M)
+				{
+					x = position[0] + (s_vCentre[0] - position[0]) * 0.1;
+					z = position[2] + (s_vCentre[2] - position[2]) * 0.1;
+				}
+
+				walker.SetOrigin(Vector(x, world.GetSurfaceY(x, z), z));
 			}
 		}
 

@@ -399,3 +399,6 @@ session; update after each meaningful step and before ending one. Never rewrite 
   15 min at full write rate, LC tick 23-31 ms/s and 98-108 fps with no trend; trace cost flat. Writes (~1.6 ms
   each with ~27 nearby) are LC's main crowd cost, not traces. Trace volume too low there to show the fix's gain
   (benches show that). Write-up section added; raw in docs/investigations/bench/.
+- Walking soak (all 30 jogging), 6 min old vs 6 min fixed: old per-trace 50 -> 164 us, fixed 42-61 us flat;
+  frame rate / LC tick (~29 ms/s) identical, since LC only traces ~7/s here. Old bug ~ +10 ms/s after ~75 min at
+  this rate (estimate), worse with busier sessions; server AI hearing untested. Write-up section added.

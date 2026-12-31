@@ -136,3 +136,33 @@ Question (Duke): with the old copy out of the way, does anything else in the mod
   The benches above are the evidence for the fix.
 - One client, Workbench play mode, stand-ins rather than replicated players: no network, no other clients'
   plugin traffic, no server load. AI hearing (server) was not driven: nobody local talked.
+
+## Walking soak, old vs fixed, 6 minutes each (31 Dec)
+Same soak as above, except that all 30 stand-ins jog (a 0.6 m step every 250 ms, kept inside the town) and each
+run lasts 6 minutes. The first run used the old reused-param occlusion (armed with `soak_old.txt`), the second
+LC as fixed. Raw output: `bench/2026-12-31-soak-walking-old-raw.txt`, `bench/2026-12-31-soak-walking-fixed-raw.txt`.
+
+| Minute | Old: µs per trace | Old: trace ms/min | Old: frames/s | Fixed: µs per trace | Fixed: trace ms/min | Fixed: frames/s |
+|---|---|---|---|---|---|---|
+| 1 | 50 | 18 | 96.9 | 44 | 18 | 97.8 |
+| 2 | 61 | 28 | 104.1 | 42 | 19 | 100.3 |
+| 3 | 85 | 39 | 103.8 | 55 | 24 | 98.4 |
+| 4 | 116 | 46 | 107.5 | 59 | 29 | 105.4 |
+| 5 | 108 | 47 | 107.6 | 44 | 20 | 97.1 |
+| 6 | 164 | 59 | 104.4 | 61 | 29 | 102.1 |
+
+- Old: the cost per trace more than tripled in 6 minutes and about 2,500 traces (about +0.045 ms per 1,000, as in
+  the benches). Fixed: 42-61 µs with no trend.
+- **But the frame rate shows no difference yet.** LC's whole tick was about 29 ms a second in both runs. Even
+  with everyone moving, LC traced only about 6-8 times a second: walls are only checked for talkers within
+  earshot and for players who have moved far enough, and the room model covers the rest. So the old
+  slowdown cost at most 1 ms a second by minute 6, which is lost in the noise. Duke expected a visible rise
+  by then; at LC's real trace rate it takes much longer.
+- Rough extrapolation for the old code at this rate (7 traces a second, +0.045 ms per 1,000):
+  - about +10 ms a second (1% of a second) after about 75 minutes, and +30 ms a second after about 2 hours.
+  - The slowdown grows with the square of time, because both the number of traces and their cost keep rising.
+  - The 2 ms per-write trace cap holds it back once one trace costs more than 2 ms (after about 45k uses).
+  - Busier sessions (more talkers, vehicles, more people moving) reach it sooner.
+  - The server's AI hearing (up to 60 checks a second for the whole server life) was not part of this test.
+- In short: on a client the old bug is a long-op problem (an hour or more), not a first-minutes one. That fits
+  "fresh start helps". The fix removes it, and the soak found nothing else in LC's client loop that grows.
